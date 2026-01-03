@@ -1,0 +1,66 @@
+{
+  "name": "fox-fuel-diagnostics-launcher",
+  "version": "1.0.0",
+  "description": "Fox Fuel Fleet Diagnostics System Launcher - Professional Windows Desktop App",
+  "main": "src/main.js",
+  "author": "Fox Fuel",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:win:portable": "electron-builder --win portable",
+    "pack": "electron-builder --dir",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "chokidar": "^3.5.3",
+    "dotenv": "^16.3.1",
+    "electron-squirrel-startup": "^1.0.0",
+    "form-data": "^4.0.0",
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "electron": "^27.3.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.foxfuel.diagnostics",
+    "productName": "Fox Fuel Diagnostics",
+    "copyright": "Copyright © 2026 Fox Fuel",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "public/**/*",
+      ".env"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "FoxFuelDiagnosticsSetup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Fox Fuel Diagnostics",
+      "menuCategory": "Fox Fuel",
+      "runAfterFinish": true
+    },
+    "portable": {
+      "artifactName": "FoxFuelDiagnostics-Portable-${version}.${ext}"
+    }
+  }
+}

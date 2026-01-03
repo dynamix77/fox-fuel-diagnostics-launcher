@@ -1,0 +1,9 @@
+Fox Fuel Diagnostics Launcher
+Copyright (c) 2026 Fox Fuel
+
+All rights reserved.
+
+This software is proprietary and confidential.
+Unauthorized copying, modification, or distribution is strictly prohibited.
+
+For licensing inquiries, contact: support@foxfuel.com

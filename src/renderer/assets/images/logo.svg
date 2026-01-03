@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="95" fill="#1a1a1a" stroke="#FFD700" stroke-width="4"/>
+
+  <!-- Fox silhouette - simplified -->
+  <path d="M100 30
+           L130 60 L150 40 L145 80
+           L160 90 L145 100
+           L155 140 L125 120
+           L100 150
+           L75 120 L45 140
+           L55 100 L40 90
+           L55 80 L50 40 L70 60
+           Z"
+        fill="#FFD700"/>
+
+  <!-- Fuel gauge icon -->
+  <circle cx="100" cy="100" r="25" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+  <line x1="100" y1="100" x2="100" y2="80" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="100" cy="100" r="5" fill="#1a1a1a"/>
+
+  <!-- Text "FF" -->
+  <text x="100" y="180" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="24" font-weight="bold" fill="#FFD700">FOX FUEL</text>
+</svg>

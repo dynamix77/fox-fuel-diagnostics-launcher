@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Fox Fuel Diagnostics</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Back Button -->
+    <div class="flex items-center justify-between mb-lg" style="padding: var(--spacing-lg);">
+      <div class="flex items-center gap-md">
+        <button class="btn btn-secondary" onclick="navigateTo('home')">
+          ← Back to Home
+        </button>
+        <h1 style="font-size: 24px; font-weight: 700; color: var(--accent-primary);">
+          📊 Fleet Dashboard
+        </h1>
+      </div>
+      <div class="flex gap-sm">
+        <button class="btn btn-secondary" id="btn-refresh-dashboard">
+          🔄 Refresh
+        </button>
+        <button class="btn btn-primary" id="btn-open-external">
+          🌐 Open in Browser
+        </button>
+      </div>
+    </div>
+
+    <main class="app-main" style="padding: 0;">
+      <!-- Embedded Dashboard -->
+      <div class="dashboard-container" id="dashboard-container">
+        <div class="loading" style="height: 100%; display: flex; align-items: center; justify-content: center;">
+          <div class="text-center">
+            <div class="spinner mb-lg"></div>
+            <p class="text-muted">Loading dashboard...</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

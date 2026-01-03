@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jobs Management - Fox Fuel Diagnostics</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Back Button -->
+    <div class="flex items-center justify-between mb-lg" style="padding: var(--spacing-lg);">
+      <div class="flex items-center gap-md">
+        <button class="btn btn-secondary" onclick="navigateTo('home')">
+          ← Back to Home
+        </button>
+        <h1 style="font-size: 24px; font-weight: 700; color: var(--accent-primary);">
+          ⚙️ Jobs Management
+        </h1>
+      </div>
+      <button class="btn btn-primary" id="btn-run-all-jobs">
+        ▶ Run All Jobs Now
+      </button>
+    </div>
+
+    <main class="app-main">
+      <!-- Jobs List -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Scheduled Jobs</span>
+          <span class="text-muted">6 jobs configured</span>
+        </div>
+        <div class="card-body" id="jobs-list">
+          <div class="loading">
+            <div class="spinner"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Job Execution Log -->
+      <div class="card mt-lg">
+        <div class="card-header">
+          <span class="card-title">Execution Log</span>
+          <button class="btn btn-sm btn-secondary" id="btn-clear-job-logs">Clear</button>
+        </div>
+        <div class="card-body">
+          <div class="logs-container" id="job-logs" style="height: 200px;">
+            <div class="empty-state">
+              <span class="icon">📋</span>
+              <span class="message">No job executions yet</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/jobs.js"></script>
+</body>
+</html>

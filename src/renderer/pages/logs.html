@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Logs - Fox Fuel Diagnostics</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Back Button -->
+    <div class="flex items-center justify-between mb-lg" style="padding: var(--spacing-lg);">
+      <div class="flex items-center gap-md">
+        <button class="btn btn-secondary" onclick="navigateTo('home')">
+          ← Back to Home
+        </button>
+        <h1 style="font-size: 24px; font-weight: 700; color: var(--accent-primary);">
+          📜 System Logs
+        </h1>
+      </div>
+      <div class="flex gap-sm">
+        <button class="btn btn-secondary" id="btn-export-logs">
+          📄 Export Logs
+        </button>
+        <button class="btn btn-secondary" id="btn-clear-logs">
+          🗑️ Clear Logs
+        </button>
+        <button class="btn btn-primary" id="btn-refresh-logs">
+          🔄 Refresh
+        </button>
+      </div>
+    </div>
+
+    <main class="app-main">
+      <!-- Filter Buttons -->
+      <div class="flex gap-sm mb-lg">
+        <button class="btn btn-secondary active" data-filter="all" onclick="filterLogs('all')">
+          All
+        </button>
+        <button class="btn btn-secondary" data-filter="error" onclick="filterLogs('error')">
+          ❌ Errors
+        </button>
+        <button class="btn btn-secondary" data-filter="warning" onclick="filterLogs('warning')">
+          ⚠️ Warnings
+        </button>
+        <button class="btn btn-secondary" data-filter="info" onclick="filterLogs('info')">
+          ℹ️ Info
+        </button>
+        <div class="flex-1"></div>
+        <input type="text" class="form-input" id="logs-search" placeholder="Search logs..." style="width: 300px;">
+      </div>
+
+      <!-- Logs Container -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Log Stream</span>
+          <span class="text-muted" id="logs-count">-- entries</span>
+        </div>
+        <div class="card-body">
+          <div class="logs-container" id="logs-container" style="height: 500px;">
+            <div class="loading">
+              <div class="spinner"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auto-scroll toggle -->
+      <div class="flex justify-between mt-md">
+        <label class="checkbox-group">
+          <input type="checkbox" id="auto-scroll" checked>
+          <span>Auto-scroll to newest</span>
+        </label>
+        <span class="text-muted" id="last-refresh">Last refresh: --</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/logs.js"></script>
+</body>
+</html>

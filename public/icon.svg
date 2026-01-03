@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Background -->
+  <rect width="256" height="256" fill="#1a1a1a" rx="32"/>
+
+  <!-- Fox head simplified -->
+  <path d="M128 40
+           L168 75 L195 50 L185 95
+           L210 110 L185 125
+           L200 180 L155 150
+           L128 190
+           L101 150 L56 180
+           L71 125 L46 110
+           L71 95 L61 50 L88 75
+           Z"
+        fill="#FFD700"/>
+
+  <!-- Inner details -->
+  <circle cx="105" cy="110" r="12" fill="#1a1a1a"/>
+  <circle cx="151" cy="110" r="12" fill="#1a1a1a"/>
+  <path d="M118 140 L128 155 L138 140" stroke="#1a1a1a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Fuel gauge indicator -->
+  <circle cx="128" cy="215" r="18" fill="#FFD700" stroke="#1a1a1a" stroke-width="3"/>
+  <text x="128" y="222" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#1a1a1a">F</text>
+</svg>

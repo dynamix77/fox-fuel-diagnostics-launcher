@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports - Fox Fuel Diagnostics</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Back Button -->
+    <div class="flex items-center gap-md mb-lg" style="padding: var(--spacing-lg);">
+      <button class="btn btn-secondary" onclick="navigateTo('home')">
+        ← Back to Home
+      </button>
+      <h1 style="font-size: 24px; font-weight: 700; color: var(--accent-primary);">
+        📋 Reports & Export
+      </h1>
+    </div>
+
+    <main class="app-main">
+      <!-- Fleet Report -->
+      <div class="report-option">
+        <div class="report-info">
+          <div class="report-title">🚛 Fleet Report</div>
+          <div class="report-description">
+            Complete overview of all vehicles, health scores, active alerts, and maintenance status.
+          </div>
+        </div>
+        <div class="report-actions">
+          <button class="btn btn-secondary" onclick="exportReport('fleet', 'csv')">
+            📄 Export CSV
+          </button>
+          <button class="btn btn-primary" onclick="exportReport('fleet', 'pdf')">
+            📑 Export PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Alerts Report -->
+      <div class="report-option">
+        <div class="report-info">
+          <div class="report-title">⚠️ Alerts Report</div>
+          <div class="report-description">
+            All active and historical alerts with severity, vehicle details, and timestamps.
+          </div>
+        </div>
+        <div class="report-actions">
+          <button class="btn btn-secondary" onclick="exportReport('alerts', 'csv')">
+            📄 Export CSV
+          </button>
+          <button class="btn btn-primary" onclick="exportReport('alerts', 'pdf')">
+            📑 Export PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Maintenance Schedule -->
+      <div class="report-option">
+        <div class="report-info">
+          <div class="report-title">🔧 Maintenance Schedule</div>
+          <div class="report-description">
+            Upcoming maintenance items for the next 30, 60, or 90 days.
+          </div>
+        </div>
+        <div class="report-actions">
+          <select class="form-select" id="maintenance-days" style="width: 100px; margin-right: 8px;">
+            <option value="30">30 Days</option>
+            <option value="60">60 Days</option>
+            <option value="90">90 Days</option>
+          </select>
+          <button class="btn btn-secondary" onclick="exportMaintenanceSchedule('csv')">
+            📄 CSV
+          </button>
+          <button class="btn btn-secondary" onclick="exportMaintenanceSchedule('ical')">
+            📅 iCal
+          </button>
+          <button class="btn btn-primary" onclick="exportMaintenanceSchedule('pdf')">
+            📑 PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Vehicle History -->
+      <div class="report-option">
+        <div class="report-info">
+          <div class="report-title">📊 Vehicle History</div>
+          <div class="report-description">
+            Complete scan and health history for individual vehicles or entire fleet.
+          </div>
+        </div>
+        <div class="report-actions">
+          <select class="form-select" id="vehicle-history-select" style="width: 150px; margin-right: 8px;">
+            <option value="all">All Vehicles</option>
+          </select>
+          <button class="btn btn-secondary" onclick="exportVehicleHistory('csv')">
+            📄 Export CSV
+          </button>
+          <button class="btn btn-primary" onclick="exportVehicleHistory('pdf')">
+            📑 Export PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Predictions Report -->
+      <div class="report-option">
+        <div class="report-info">
+          <div class="report-title">🔮 Predictions Report</div>
+          <div class="report-description">
+            All active failure predictions with estimated dates, costs, and recommended actions.
+          </div>
+        </div>
+        <div class="report-actions">
+          <button class="btn btn-secondary" onclick="exportReport('predictions', 'csv')">
+            📄 Export CSV
+          </button>
+          <button class="btn btn-primary" onclick="exportReport('predictions', 'pdf')">
+            📑 Export PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Cost Analysis -->
+      <div class="report-option">
+        <div class="report-info">
+          <div class="report-title">💰 Cost Analysis</div>
+          <div class="report-description">
+            Breakdown of repair costs, maintenance expenses, and ROI analysis.
+          </div>
+        </div>
+        <div class="report-actions">
+          <button class="btn btn-secondary" onclick="exportReport('costs', 'csv')">
+            📄 Export CSV
+          </button>
+          <button class="btn btn-primary" onclick="exportReport('costs', 'pdf')">
+            📑 Export PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Export Status -->
+      <div class="card mt-lg" id="export-status" style="display: none;">
+        <div class="card-body">
+          <div class="flex items-center gap-md">
+            <div class="spinner"></div>
+            <span id="export-status-text">Generating report...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Exports -->
+      <div class="card mt-lg">
+        <div class="card-header">
+          <span class="card-title">Recent Exports</span>
+        </div>
+        <div class="card-body">
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Report</th>
+                  <th>Format</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recent-exports">
+                <tr>
+                  <td colspan="4" class="text-center text-muted">No recent exports</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/reports.js"></script>
+</body>
+</html>

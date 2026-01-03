@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http://localhost:*">
+  <title>Fox Fuel Diagnostics</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-container">
+        <img src="../assets/images/logo.png" alt="Fox Fuel" class="logo" onerror="this.style.display='none'">
+        <div class="logo-text">
+          <span class="logo-title">FOX FUEL</span>
+          <span class="logo-subtitle">Fleet Diagnostics System</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sm btn-secondary" id="btn-minimize" title="Minimize to Tray">
+          <span>_</span>
+        </button>
+        <button class="btn btn-sm btn-secondary" id="btn-restart" title="Restart Servers">
+          <span>↻</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main" id="main-content">
+      <!-- Section 1: System Status -->
+      <section class="section" id="section-status">
+        <h2 class="section-title">
+          <span class="icon">⚡</span>
+          System Status
+        </h2>
+        <div class="system-status-grid" id="system-status">
+          <div class="status-item">
+            <span class="label">Backend Server (Port 3000)</span>
+            <div class="status-indicator">
+              <span class="status-dot" id="status-backend"></span>
+              <span class="status-text" id="status-backend-text">CHECKING...</span>
+            </div>
+          </div>
+          <div class="status-item">
+            <span class="label">Frontend Dashboard (Port 5174)</span>
+            <div class="status-indicator">
+              <span class="status-dot" id="status-frontend"></span>
+              <span class="status-text" id="status-frontend-text">CHECKING...</span>
+            </div>
+          </div>
+          <div class="status-item">
+            <span class="label">PostgreSQL Database</span>
+            <div class="status-indicator">
+              <span class="status-dot" id="status-database"></span>
+              <span class="status-text" id="status-database-text">CHECKING...</span>
+            </div>
+          </div>
+          <div class="status-item">
+            <span class="label">Job Scheduler (6 jobs)</span>
+            <div class="status-indicator">
+              <span class="status-dot" id="status-scheduler"></span>
+              <span class="status-text" id="status-scheduler-text">CHECKING...</span>
+            </div>
+          </div>
+          <div class="status-item">
+            <span class="label">Claude API</span>
+            <div class="status-indicator">
+              <span class="status-dot" id="status-claude"></span>
+              <span class="status-text" id="status-claude-text">CHECKING...</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Quick Actions -->
+      <section class="section" id="section-actions">
+        <h2 class="section-title">
+          <span class="icon">🚀</span>
+          Quick Actions
+        </h2>
+        <div class="grid-3">
+          <button class="quick-action-btn" id="btn-scan-vehicle">
+            <span class="icon">📱</span>
+            <span class="label">SCAN VEHICLE</span>
+          </button>
+          <button class="quick-action-btn" id="btn-view-dashboard">
+            <span class="icon">📊</span>
+            <span class="label">VIEW DASHBOARD</span>
+          </button>
+          <button class="quick-action-btn" id="btn-upload-scan">
+            <span class="icon">📁</span>
+            <span class="label">UPLOAD SCAN</span>
+          </button>
+          <button class="quick-action-btn" id="btn-view-reports">
+            <span class="icon">📋</span>
+            <span class="label">VIEW REPORTS</span>
+          </button>
+          <button class="quick-action-btn" id="btn-manage-jobs">
+            <span class="icon">⚙️</span>
+            <span class="label">MANAGE JOBS</span>
+          </button>
+          <button class="quick-action-btn" id="btn-system-logs">
+            <span class="icon">📜</span>
+            <span class="label">SYSTEM LOGS</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 3: Fleet Status -->
+      <section class="section" id="section-fleet">
+        <h2 class="section-title">
+          <span class="icon">🚛</span>
+          Fleet Status
+        </h2>
+        <div class="grid-2">
+          <!-- Health Score Ring -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Fleet Health Score</span>
+            </div>
+            <div class="card-body">
+              <div class="health-score-container">
+                <div class="health-score-ring">
+                  <svg viewBox="0 0 120 120" width="120" height="120">
+                    <circle class="bg" cx="60" cy="60" r="50"></circle>
+                    <circle class="progress" id="health-ring" cx="60" cy="60" r="50"
+                            stroke-dasharray="314.159" stroke-dashoffset="314.159"></circle>
+                  </svg>
+                  <span class="health-score-value" id="health-score-value">--</span>
+                </div>
+                <div class="text-muted">out of 100</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fleet Metrics -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Fleet Metrics</span>
+            </div>
+            <div class="card-body">
+              <div class="grid-2">
+                <div class="metric-card">
+                  <span class="metric-value critical" id="metric-critical">--</span>
+                  <span class="metric-label">Critical Issues</span>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-value warning" id="metric-at-risk">--</span>
+                  <span class="metric-label">Vehicles at Risk</span>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-value" id="metric-maintenance">--</span>
+                  <span class="metric-label">Maintenance Due (30 Days)</span>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-value" id="metric-predictions">--</span>
+                  <span class="metric-label">Active Predictions</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer text-muted">
+              <span>Last Scan: <strong id="last-scan-time">--</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Alert Feed -->
+      <section class="section" id="section-alerts">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <span class="icon">⚠️</span>
+              Recent Alerts
+            </span>
+            <div class="flex gap-sm">
+              <button class="btn btn-sm btn-secondary" id="btn-clear-alerts">Clear All</button>
+              <button class="btn btn-sm btn-secondary" id="btn-export-alerts">Export CSV</button>
+            </div>
+          </div>
+          <div class="card-body" id="alerts-list">
+            <div class="loading">
+              <div class="spinner"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Recent Scans -->
+      <section class="section" id="section-scans">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <span class="icon">📄</span>
+              Recent Scans
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="table-container">
+              <table class="table" id="scans-table">
+                <thead>
+                  <tr>
+                    <th>Vehicle</th>
+                    <th>Date/Time</th>
+                    <th>Health Score</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="scans-tbody">
+                  <tr>
+                    <td colspan="4" class="text-center text-muted">Loading...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Auto-Ingest Monitor -->
+      <section class="section" id="section-ingest">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <span class="icon">📂</span>
+              Auto-Ingest Monitor
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="ingest-status">
+              <span class="status-indicator">
+                <span class="status-dot active" id="ingest-status-dot"></span>
+                <span class="status-text" id="ingest-status-text">ACTIVE</span>
+              </span>
+              <span class="text-muted">Watching:</span>
+              <span class="ingest-folder" id="ingest-folder">C:\FoxFuel\scans\</span>
+              <span class="badge badge-info" id="ingest-count">0 files</span>
+            </div>
+            <div class="file-list" id="pending-files">
+              <div class="empty-state">
+                <span class="icon">📭</span>
+                <span class="message">No pending files. Drop a PDF in the scans folder to auto-upload.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span>Fox Fuel Diagnostics v1.0.0</span>
+      <span id="footer-status">Initializing...</span>
+      <span id="current-time"></span>
+    </footer>
+  </div>
+
+  <!-- Page Container (for navigation) -->
+  <div id="page-container" class="hidden"></div>
+
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

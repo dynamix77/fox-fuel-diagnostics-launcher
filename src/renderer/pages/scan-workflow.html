@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan Vehicle - Fox Fuel Diagnostics</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Back Button -->
+    <div class="flex items-center gap-md mb-lg" style="padding: var(--spacing-lg);">
+      <button class="btn btn-secondary" onclick="navigateTo('home')">
+        ← Back to Home
+      </button>
+      <h1 style="font-size: 24px; font-weight: 700; color: var(--accent-primary);">
+        Scan Vehicle
+      </h1>
+    </div>
+
+    <!-- Workflow Steps -->
+    <div class="workflow-steps">
+      <div class="workflow-step active" id="step-indicator-1">
+        <span class="step-number">1</span>
+        <span class="step-label">Prepare Scan</span>
+      </div>
+      <div class="step-connector" id="connector-1-2"></div>
+      <div class="workflow-step" id="step-indicator-2">
+        <span class="step-number">2</span>
+        <span class="step-label">Upload Scan</span>
+      </div>
+      <div class="step-connector" id="connector-2-3"></div>
+      <div class="workflow-step" id="step-indicator-3">
+        <span class="step-number">3</span>
+        <span class="step-label">Analysis Complete</span>
+      </div>
+    </div>
+
+    <!-- Step Content -->
+    <main class="app-main">
+      <!-- Step 1: Prepare Scan -->
+      <div id="step-1" class="step-content">
+        <div class="grid-2">
+          <!-- Vehicle Selection -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Select Vehicle</span>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="form-label">Vehicle Number</label>
+                <select class="form-select" id="vehicle-select">
+                  <option value="">-- Select Vehicle --</option>
+                </select>
+              </div>
+
+              <!-- Vehicle Details -->
+              <div id="vehicle-details" class="hidden">
+                <div class="grid-2 mt-md">
+                  <div class="metric-card">
+                    <span class="metric-value" id="vehicle-health">--</span>
+                    <span class="metric-label">Current Health</span>
+                  </div>
+                  <div class="metric-card">
+                    <span class="metric-value" id="vehicle-last-scan">--</span>
+                    <span class="metric-label">Days Since Scan</span>
+                  </div>
+                </div>
+                <div class="mt-md">
+                  <strong>Active Faults:</strong>
+                  <div id="vehicle-faults" class="mt-sm text-muted">None</div>
+                </div>
+                <div class="mt-md">
+                  <strong>Prediction:</strong>
+                  <div id="vehicle-prediction" class="mt-sm text-muted">None</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pre-Scan Checklist -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Pre-Scan Checklist</span>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="checkbox-group">
+                  <input type="checkbox" class="checklist-item">
+                  <span>Vehicle is parked and engine is off</span>
+                </label>
+              </div>
+              <div class="form-group">
+                <label class="checkbox-group">
+                  <input type="checkbox" class="checklist-item">
+                  <span>Ignition is in the ON position</span>
+                </label>
+              </div>
+              <div class="form-group">
+                <label class="checkbox-group">
+                  <input type="checkbox" class="checklist-item">
+                  <span>JPRO adapter is connected to vehicle OBD port</span>
+                </label>
+              </div>
+              <div class="form-group">
+                <label class="checkbox-group">
+                  <input type="checkbox" class="checklist-item">
+                  <span>JPRO software is installed and licensed</span>
+                </label>
+              </div>
+              <div class="form-group">
+                <label class="checkbox-group">
+                  <input type="checkbox" class="checklist-item">
+                  <span>Ready to scan vehicle</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommended Actions -->
+        <div class="card mt-lg">
+          <div class="card-header">
+            <span class="card-title">Recommended Actions</span>
+          </div>
+          <div class="card-body">
+            <ul style="padding-left: 20px; color: var(--text-secondary);">
+              <li>Ensure battery voltage is above 12V for accurate readings</li>
+              <li>Allow vehicle to sit with ignition ON for 30 seconds before scanning</li>
+              <li>Clear any transient fault codes before final scan if desired</li>
+              <li>Save scan report as PDF to C:\FoxFuel\scans\ folder</li>
+              <li>System will automatically upload and analyze when PDF is detected</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex justify-between mt-lg">
+          <button class="btn btn-secondary" onclick="navigateTo('home')">Cancel</button>
+          <div class="flex gap-md">
+            <button class="btn btn-primary btn-lg" id="btn-open-jpro">
+              📱 Open JPRO Now
+            </button>
+            <button class="btn btn-primary btn-lg" id="btn-step-2" disabled>
+              NEXT →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Upload Scan -->
+      <div id="step-2" class="step-content hidden">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Upload Scan</span>
+          </div>
+          <div class="card-body">
+            <div id="upload-waiting" class="text-center">
+              <div class="loading mb-lg">
+                <div class="spinner"></div>
+              </div>
+              <h3 style="margin-bottom: var(--spacing-md);">Waiting for scan completion...</h3>
+              <p class="text-muted">
+                Complete the scan in JPRO and save the report as PDF to:<br>
+                <code class="ingest-folder" style="display: inline-block; margin-top: var(--spacing-sm);">C:\FoxFuel\scans\</code>
+              </p>
+              <p class="text-muted mt-md">
+                The system will automatically detect and upload the file.
+              </p>
+            </div>
+
+            <div id="upload-progress" class="hidden">
+              <div class="text-center mb-lg">
+                <h3 id="upload-file-name">Uploading: Vehicle_1108_2026-01-06.pdf</h3>
+              </div>
+
+              <div class="progress-bar mb-md" style="height: 20px;">
+                <div class="fill info" id="upload-progress-bar" style="width: 0%"></div>
+              </div>
+
+              <div class="text-center mb-lg">
+                <span id="upload-percent">0%</span>
+              </div>
+
+              <div id="upload-status-messages">
+                <div class="text-muted text-center">
+                  <p id="status-message">Sending to backend...</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="upload-complete" class="hidden text-center">
+              <div style="font-size: 64px; margin-bottom: var(--spacing-lg);">✅</div>
+              <h3 style="margin-bottom: var(--spacing-md);">Upload Complete!</h3>
+              <p class="text-muted">
+                Analyzing with Claude AI...<br>
+                Results will be ready in approximately 30 seconds.
+              </p>
+              <div class="loading mt-lg">
+                <div class="spinner"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex justify-between mt-lg">
+          <button class="btn btn-secondary" id="btn-back-step-1">← Back</button>
+          <button class="btn btn-secondary" id="btn-manual-upload">
+            📁 Select File Manually
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Analysis Complete -->
+      <div id="step-3" class="step-content hidden">
+        <div class="grid-2">
+          <!-- Health Score -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Analysis Results</span>
+            </div>
+            <div class="card-body text-center">
+              <div class="health-score-container">
+                <div class="health-score-ring" style="width: 150px; height: 150px;">
+                  <svg viewBox="0 0 120 120" width="150" height="150">
+                    <circle class="bg" cx="60" cy="60" r="50"></circle>
+                    <circle class="progress" id="result-health-ring" cx="60" cy="60" r="50"
+                            stroke-dasharray="314.159" stroke-dashoffset="314.159"></circle>
+                  </svg>
+                  <span class="health-score-value" id="result-health-score" style="font-size: 36px;">--</span>
+                </div>
+                <div class="text-muted mt-sm">Health Score</div>
+              </div>
+
+              <div class="mt-lg">
+                <span class="badge" id="result-severity" style="font-size: 14px; padding: 8px 16px;">--</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Diagnosis -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Claude Diagnosis</span>
+            </div>
+            <div class="card-body">
+              <div id="result-diagnosis" class="text-muted">
+                Waiting for analysis...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fault Codes -->
+        <div class="card mt-lg">
+          <div class="card-header">
+            <span class="card-title">Fault Codes Detected</span>
+          </div>
+          <div class="card-body">
+            <div class="table-container">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Description</th>
+                    <th>Severity</th>
+                  </tr>
+                </thead>
+                <tbody id="result-fault-codes">
+                  <tr>
+                    <td colspan="3" class="text-center text-muted">No fault codes</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Predictions & Recommendations -->
+        <div class="grid-2 mt-lg">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Prediction</span>
+            </div>
+            <div class="card-body">
+              <div class="metric-card">
+                <span class="metric-value warning" id="result-days-until">--</span>
+                <span class="metric-label">Days Until Potential Failure</span>
+              </div>
+              <div class="mt-md">
+                <strong>Estimated Repair Cost:</strong>
+                <span id="result-repair-cost" class="text-accent">--</span>
+              </div>
+              <div class="mt-md" id="result-replacement-section">
+                <strong>Replacement Recommendation:</strong>
+                <div id="result-replacement" class="text-muted mt-sm">--</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Recommended Action</span>
+            </div>
+            <div class="card-body">
+              <div id="result-action" class="text-muted">
+                --
+              </div>
+              <div class="mt-lg">
+                <strong>Action Items:</strong>
+                <ul id="result-action-items" style="padding-left: 20px; margin-top: var(--spacing-sm);">
+                  <li class="text-muted">No action items</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex justify-between mt-lg">
+          <button class="btn btn-secondary" onclick="navigateTo('home')">Done</button>
+          <div class="flex gap-md">
+            <button class="btn btn-secondary" id="btn-view-full-report">
+              📋 View Full Report
+            </button>
+            <button class="btn btn-secondary" id="btn-view-dashboard-result">
+              📊 View Dashboard
+            </button>
+            <button class="btn btn-primary" id="btn-scan-next">
+              📱 Scan Next Vehicle
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/scan-workflow.js"></script>
+</body>
+</html>
